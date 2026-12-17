@@ -1,0 +1,6 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+imdb_cache/
+tatort_komplett_mit_imdb_links.xlsx
