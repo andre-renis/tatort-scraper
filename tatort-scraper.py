@@ -402,18 +402,17 @@ def style_excel_for_sharing(filepath: str) -> None:
     for col_idx, width in col_widths.items():
         ws.column_dimensions[get_column_letter(col_idx)].width = width
 
+    for existing_range in list(ws.conditional_formatting):
+        if all(area.min_col == 8 and area.max_col == 8 for area in existing_range.sqref.ranges):
+            del ws.conditional_formatting[existing_range.sqref]
+    rating_range = f"H2:H{ws.max_row}"
     ws.conditional_formatting.add(
-        f"H2:H{ws.max_row}",
+        rating_range,
         ColorScaleRule(
-            start_type="num",
-            start_value=0,
+            start_type="min",
             start_color="F8696B",
-            mid_type="num",
-            mid_value=5.5,
-            mid_color="FFEB84",
-            end_type="num",
-            end_value=10,
-            end_color="63BE7B",
+            end_type="max",
+            end_color="00B050",
         ),
     )
 
