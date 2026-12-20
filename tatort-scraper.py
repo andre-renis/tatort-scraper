@@ -3,6 +3,7 @@ import io
 import re
 from pathlib import Path
 from openpyxl import load_workbook
+from openpyxl.formatting.rule import ColorScaleRule
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 import pandas as pd
@@ -400,6 +401,21 @@ def style_excel_for_sharing(filepath: str) -> None:
     col_widths = {1: 11, 2: 12, 3: 8, 4: 46, 5: 28, 6: 38, 7: 22, 8: 14, 9: 42}
     for col_idx, width in col_widths.items():
         ws.column_dimensions[get_column_letter(col_idx)].width = width
+
+    ws.conditional_formatting.add(
+        f"H2:H{ws.max_row}",
+        ColorScaleRule(
+            start_type="num",
+            start_value=0,
+            start_color="F8696B",
+            mid_type="num",
+            mid_value=5.5,
+            mid_color="FFEB84",
+            end_type="num",
+            end_value=10,
+            end_color="63BE7B",
+        ),
+    )
 
     ws.freeze_panes = "A2"
     ws.auto_filter.ref = f"A1:{get_column_letter(ws.max_column)}{ws.max_row}"
